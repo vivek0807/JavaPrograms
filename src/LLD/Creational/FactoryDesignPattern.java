@@ -1,4 +1,4 @@
-package $Expertise.DesignPatternCode.Creational;
+package LLD.Creational;
 
 /**
  * <h1>Factory design Pattern</h1>

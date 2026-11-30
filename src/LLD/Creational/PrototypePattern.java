@@ -1,4 +1,4 @@
-package $Expertise.DesignPatternCode.Creational;
+package LLD.Creational;
 
 /**
  * A prototype pattern is used in a scenario where creating an object has a complex logic

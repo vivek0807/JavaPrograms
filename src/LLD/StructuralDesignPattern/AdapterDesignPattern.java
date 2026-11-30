@@ -1,4 +1,4 @@
-package $Expertise.DesignPatternCode.StructuralDesignPattern;
+package LLD.StructuralDesignPattern;
 
 /**
  *<h1>Adapter design pattern</h1>

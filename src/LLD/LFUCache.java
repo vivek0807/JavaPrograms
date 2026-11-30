@@ -1,4 +1,4 @@
-package $Expertise.DesignPatternCode;
+package LLD;
 
 import java.util.HashMap;
 import java.util.LinkedList;

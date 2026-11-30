@@ -1,4 +1,4 @@
-package $Expertise.DesignPatternCode.Creational;
+package LLD.Creational;
 
 /**
  * <h1>Singleton Pattern</h1>
@@ -11,13 +11,16 @@ package $Expertise.DesignPatternCode.Creational;
  */
 class Singleton{
     private static volatile  Singleton instance; // Single copy of vaiable in memory
-    private Singleton(){}
+    private Singleton(){} // must make the constructor private
     public static Singleton getInstance(){
         if (instance==null)
         synchronized (Singleton.class){  // making only spscific block synced
             {
-                instance= new Singleton();
-                System.out.println("Singleton class in initialized");
+                if (instance ==null) // double check prevents re creation
+                {
+                    instance= new Singleton();
+                     System.out.println("Sing leton class in initialized");
+                }
             }
         }
         return instance;
@@ -26,8 +29,23 @@ class Singleton{
 
 }
 
+/**
+ * Inbuilt Singleton Initialization using Enum
+ */
+
+enum SingletonInstance{
+
+    INSTANCE; // Single value created automatically just one instance
+
+    public void doSomething(){
+        System.out.println("Something is done");
+    }
+}
+
 public class SingletonPattern {
     public static void main(String[] args) {
-        Singleton.getInstance();
+      SingletonInstance singletonInstance= SingletonInstance.INSTANCE;
+      singletonInstance.doSomething();
+
     }
 }

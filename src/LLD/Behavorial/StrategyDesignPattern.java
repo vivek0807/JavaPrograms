@@ -1,4 +1,4 @@
-package $Expertise.DesignPatternCode.Behavorial;
+package LLD.Behavorial;
 
 import java.util.Arrays;
 

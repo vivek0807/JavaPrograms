@@ -1,4 +1,4 @@
-package $Expertise.DesignPatternCode.Behavorial;
+package LLD.Behavorial;
 
 /**
  * <h1>Observer Pattern</h1>

@@ -1,4 +1,4 @@
-package $Expertise.DesignPatternCode.StructuralDesignPattern;
+package LLD.StructuralDesignPattern;
 
 /**
  * <h1>Fly-Weight design pattern</h1>

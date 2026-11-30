@@ -1,6 +1,4 @@
-package $Expertise.DesignPatternCode;
-
-import jdk.jshell.spi.ExecutionControl;
+package LLD;
 
 import java.util.concurrent.locks.ReentrantLock;
 
