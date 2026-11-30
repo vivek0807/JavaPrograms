@@ -28,24 +28,24 @@ import java.util.stream.Stream;
 ///Stream to do Group By Distinct etc
 class Functionalities{
     void putData(){
-        List<Student> students= new ArrayList<>();
-        students.add(new Student("Monu",25,1));
-        students.add(new Student("Yatharth",25,5));
-        students.add(new Student("Shukla",25,7));
-        students.add(new Student("Vivek",26,0));
+        List<Student> studentRecords = new ArrayList<>();
+        studentRecords.add(new Student("Monu",25,1));
+        studentRecords.add(new Student("Yatharth",25,5));
+        studentRecords.add(new Student("Shukla",25,7));
+        studentRecords.add(new Student("Vivek",26,0));
 
        // StreamSort(students);
-        StreamGroupingBy(students);
+        StreamGroupingBy(studentRecords);
     }
     public Map<Character, Long> create() {
         String word = "Vivek";
         Map<Character, Long> charFrequency = word.toLowerCase().chars().mapToObj(c-> (char) c).collect(Collectors.groupingBy(Function.identity(),Collectors.counting()));
         return charFrequency;
     }
-    static void StreamSort(List<Student> students){
-        Stream studentStream =students.stream();
+    static void StreamSort(List<Student> studentRecords){
+        Stream studentStream = studentRecords.stream();
 
-     List<Student> sortedStudent= (List<Student>) studentStream.sorted(new Comparator<Student>() {
+     List<Student> sortedStudentRecord = (List<Student>) studentStream.sorted(new Comparator<Student>() {
             @Override
             public int compare(Student o1, Student o2) {
                 if(o1.getRank()>o2.getRank())
@@ -55,9 +55,9 @@ class Functionalities{
         }).collect(Collectors.toList());
     }
 
-    static void StreamGroupingBy(List<Student> students){
+    static void StreamGroupingBy(List<Student> studentRecords){
 
-        Stream<Student> streamer= students.stream();
+        Stream<Student> streamer= studentRecords.stream();
         Map<Integer,List<Student>> groupedStudents=streamer.collect(Collectors.groupingBy(Student::getAge));
         System.out.println(groupedStudents);
     }
