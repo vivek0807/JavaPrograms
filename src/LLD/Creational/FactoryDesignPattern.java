@@ -3,82 +3,69 @@ package LLD.Creational;
 /**
  * <h1>Factory design Pattern</h1>
  * <h2>Usecases</h2>
- * <li>Used for making objects based on conditions</li>
- * <li>Separates the creation logic</li>
- * <h2>Steps for creation</h2>
- * <li>Creator</li>
- * <li>Concrete Creator</li>
- * <li>Product </li>
- * <li>Concrete Product </li>
- * <h2>In the below example</h2>
- * <li>Vehicle -> TwoWheeler , Fourwheeler</li>
- * <li>VehicleFactory -> TwoWheelerfactory, FourWheelerFactory<li/>
- * <li>The create Method in both the factories creates One tye of Vehicle and returns</li>
- * <li>The factory client class Takes parameter for the kind of factory to be used keep as Main VahicleFactorytype as datatype</li>
- * <li>It hold the Vehicle dataType, after taking the factory as input, it calls the create method</li>
-* <li> An abstract factory pattern can be created by adding some if else code and building different factories on basis of condition</li>
+ * <li>Used for Seggregating the creation logic away from business logic</li>
+ * <li>Creator-> Abstract class with Create method that returns the Concrete Product</li>
+ * <li>Creator -> Abstract class also can have the common methods for the Product that calls the interface method</li>
+ * <li> Concrete Creator extend the class to create each kind of product</li>
+ * <li> Main service class declares the Abstract creator type as datatype</li>
+ * <li>Main service class creates new Object of the desired factory type and calls the native method that internally calls the product method</li>
  */
-// Creator
- abstract class Vehicle{
-   abstract void showVehicle();
-}
-// Concreate Creators
-class TwoWheeler extends Vehicle{
-
-    @Override
-    void showVehicle() {
-        System.out.println("Created two Wheeler Vehicle");
-    }
+interface Notification{
+  void send(String message);
 }
 
-class FourWheeler extends Vehicle{
+class SmsNotification implements Notification{
 
-     @Override
-    void showVehicle(){
-         System.out.println("Four Wheeler Created");
-     }
+  @Override
+  public void send(String message){
+    System.out.println("Your Notification message via sms "+message);
+  }
 }
 
-// Factory
+class WhatsAppNotification implements Notification{
 
-interface VehicleFactory{
-     Vehicle createVehicle();
-}
-//Concrete factory
-class TwoWheelerFactory implements VehicleFactory{
-
-    @Override
-    public Vehicle createVehicle() {
-        return new TwoWheeler();
-    }
+  @Override
+  public void send(String message){
+    System.out.println("Your Notification message via whatsapp "+message);
+  }
 }
 
-class FourWheelerFactory implements VehicleFactory{
+abstract class NotificationFactory{
+  Notification notification;
 
-    @Override
-    public Vehicle createVehicle() {
-        return new FourWheeler();
-    }
+  public  abstract Notification createNotification();
+  public void send(String message){
+    notification= createNotification();
+    notification.send(message);
+  }
 }
 
-class FactoryClient{
-     Vehicle vehicle;
+class SmsNotificationFactory extends NotificationFactory{
 
-     FactoryClient (VehicleFactory vehicle){
-         this.vehicle= vehicle.createVehicle();
-     }
+  @Override
+  public Notification createNotification(){
+    return  new SmsNotification();
+  }
+}
 
-     Vehicle getVehicle(){
-         return vehicle;
-     }
+class WhatsAppNotificationfactory extends NotificationFactory{
 
+  @Override
+  public Notification createNotification() {
+    return  new WhatsAppNotification();
+  }
 }
 public class FactoryDesignPattern {
 
     public static void main(String[] args) {
-        VehicleFactory twoWheelerFactory= new TwoWheelerFactory();
-        FactoryClient twowheelerFactoryCleint= new FactoryClient(twoWheelerFactory);
-        Vehicle twoWheeler= twowheelerFactoryCleint.getVehicle();
-        twoWheeler.showVehicle();
+      NotificationFactory notificationFactory;
+
+      notificationFactory= new WhatsAppNotificationfactory();
+      notificationFactory.createNotification();
+      notificationFactory.send("Hello");
+
+      notificationFactory= new SmsNotificationFactory();
+      notificationFactory.send("Hello");
+
     }
 }

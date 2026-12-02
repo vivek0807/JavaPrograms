@@ -1,6 +1,9 @@
 import java.io.*;
+import java.sql.Time;
+import java.time.LocalTime;
 import java.util.*;
 import java.util.concurrent.*;
+import java.util.function.Consumer;
 
 class Car{
     int maxSpeed;
@@ -10,22 +13,18 @@ public class Main {
 
 
     public static void main(String[] args) throws IOException {
-        try{
-              HashMap<String,Integer> map = new HashMap<>();
-            map.put("A",1);
-            map.put("A",1);
-            map.put("A",1);
-            map.put("B",1);
-            map.put("B",1);
-            map.put("B",1);
-            map.put("B",1);
+        Consumer<Integer> consumer =(x)->{
+            while (x< 100){
+                System.out.println("The value of x is "+x+"Current Thread "+Thread.currentThread().getName()+" "+LocalTime.now());
+                x++;
+            }
+        };
+        int x= 10;
+        Thread thread = new Thread(()->consumer.accept(x));
+        thread.start();
 
-            System.out.println(map.merge("A",1,Integer::sum));
-
-        }catch (Exception i){
-            System.out.println(i.getCause());
-        }
-
+        Thread thread2 = new Thread(()->consumer.accept(x));
+        thread2.start();
 
     }
 }
