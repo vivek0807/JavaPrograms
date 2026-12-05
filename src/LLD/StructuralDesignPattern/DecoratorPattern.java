@@ -1,13 +1,87 @@
 package LLD.StructuralDesignPattern;
 
+import java.util.Objects;
+
 /**
  * <h1>decorator design pattern</h1>
- * <h3>This pattern is used to modify functionality during run time</h3>
- * <h3>Steps to implement Decorator pattern</h3>
- * <li>We firstly have a Base component E.g Interface Car</li>
- * <li>We then implement the interface in class to perform the basic common functionalities</li>
- * <li>Then we have a Decorator class that implements The basic component interface i.e Car</li>
- * <li>Then we extend this decorator to all concrete decorators and Override the base methods form base entity</li>
- */
+ <h2>Solving problem - Helps to add multiple features to the base class by making a chain one by on</h2>
+ <h2>Solving Problem- Text renderer--> Bold-->Bold+Italic+Bold+Italic+underlined we cannot have all combo classes</h2>
+
+  */
+
+interface TextRenderer{
+    String textFormatter();
+}
+
+class  BoldTextRenderer implements  TextRenderer{
+
+    String currentText;
+    @Override
+    public String textFormatter() {
+        return "B+"+currentText+"B";
+    }
+
+    BoldTextRenderer(String string){
+        this.currentText=string;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+
+        if (o== null || getClass() !=o.getClass()) return  false;
+        BoldTextRenderer nr= (BoldTextRenderer) o;
+         return this.currentText.equals(nr.currentText);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(currentText);
+    }
+}
+
+// Abstarcting decorators
+
+abstract  class TextDecorators implements TextRenderer {
+
+    protected final TextRenderer innerTextRendered;
+
+    public TextDecorators(TextRenderer innerTextRendered) {
+        this.innerTextRendered = innerTextRendered;
+    }
+
+}
+
+
+class ItalicTextRenderer extends TextDecorators{
+
+    public ItalicTextRenderer(TextRenderer innerTextRendered) {
+        super(innerTextRendered);
+    }
+
+    @Override
+    public String textFormatter() {
+        return "I"+innerTextRendered.textFormatter()+"I";
+    }
+}
+
+class UnderLinetextDecorator extends TextDecorators{
+
+    public UnderLinetextDecorator(TextRenderer innerTextRendered) {
+        super(innerTextRendered);
+    }
+
+    @Override
+    public String textFormatter() {
+        return "__"+innerTextRendered.textFormatter()+"__";
+    }
+}
+
+
 public class DecoratorPattern {
+
+    static void main() {
+
+        TextRenderer textRenderer= new UnderLinetextDecorator(new ItalicTextRenderer(new BoldTextRenderer("[[Text]]")));
+        System.out.println(textRenderer.textFormatter());
+    }
 }
