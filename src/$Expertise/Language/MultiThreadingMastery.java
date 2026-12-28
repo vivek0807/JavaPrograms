@@ -4,6 +4,7 @@ package $Expertise.Language;
 import java.time.LocalDateTime;
 import java.util.concurrent.Callable;
 import java.util.concurrent.FutureTask;
+import java.util.concurrent.RecursiveTask;
 import java.util.concurrent.locks.Condition;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
@@ -194,6 +195,43 @@ class PhaseSix extends PhaseFour {
         t1.start();
         t2.start();
     }
+}
+
+class ForkJoinPoolExample extends RecursiveTask<Integer> {
+    int start;
+    int end;
+    int[] arr;
+    static int THRESHOLD= 3;
+    public ForkJoinPoolExample(int start, int end, int[] arr) {
+        this.start = start;
+        this.end = end;
+        this.arr = arr;
+    }
+
+    @Override
+    protected Integer compute() {
+        int sum=0;
+        if (end-start< THRESHOLD){
+
+            for (int i = start; i < end ; i++) {
+                sum+=arr[0];
+            }
+            return sum;
+        }
+
+        int mid= (end+start)/2;
+
+        ForkJoinPoolExample forkJoinPoolExample = new ForkJoinPoolExample(start,mid,arr);
+        forkJoinPoolExample.fork();
+
+        ForkJoinPoolExample forkJoinPoolExampleright = new ForkJoinPoolExample(start,mid,arr);
+        forkJoinPoolExample.compute();
+
+        int ans=forkJoinPoolExample.join();
+
+        return ans+forkJoinPoolExampleright.join();
+    }
+
 }
 
 public class MultiThreadingMastery {
